@@ -1,0 +1,45 @@
+services:
+  faultlab-backend:
+    build: ./faultlab-backend
+    ports:
+      - "8001:8001"
+    environment:
+      - FAULTLAB_PORT=8001
+
+  sentinel-backend:
+    build: ./sentinel-backend
+    ports:
+      - "8002:8002"
+    environment:
+      - SENTINEL_PORT=8002
+      - FAULTLAB_URL=http://faultlab-backend:8001
+      - SENTINEL_DB_PATH=/data/sentinel.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - sentinel_data:/data
+    depends_on:
+      - faultlab-backend
+
+  faultlab-frontend:
+    build: ./faultlab-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_FAULTLAB_API_URL=http://localhost:8001
+      - VITE_SENTINEL_UI_URL=http://localhost:5174
+    depends_on:
+      - faultlab-backend
+
+  sentinel-frontend:
+    build: ./sentinel-frontend
+    ports:
+      - "5174:5174"
+    environment:
+      - VITE_SENTINEL_API_URL=http://localhost:8002
+      - VITE_FAULTLAB_UI_URL=http://localhost:5173
+    depends_on:
+      - sentinel-backend
+
+volumes:
+  sentinel_data:

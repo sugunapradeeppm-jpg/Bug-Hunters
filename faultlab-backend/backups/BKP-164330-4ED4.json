@@ -1,0 +1,23 @@
+{
+  "backup_id": "BKP-164330-4ED4",
+  "created_at": "2026-12-05T16:43:30.329198+00:00",
+  "trigger_reason": "initial_healthy_baseline",
+  "service_config": {
+    "app_name": "faultlab-storefront",
+    "version": "1.0.0",
+    "db_pool_size": 50,
+    "cache_enabled": true,
+    "active_routes": [
+      "/health",
+      "/api/work",
+      "/metrics"
+    ]
+  },
+  "last_known_metrics": {
+    "cpu_percent": 12.0,
+    "ram_percent": 42.0,
+    "api_response_time_ms": 38.0,
+    "request_success_rate": 100.0
+  },
+  "total_requests_at_backup": 10
+}
