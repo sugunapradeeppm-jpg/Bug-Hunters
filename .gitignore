@@ -1,0 +1,33 @@
+# --- secrets ---
+.env
+.env.*
+!.env.example
+sentinel-backend/.env
+*.key
+*.pem
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- Node / Vite ---
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# --- runtime data ---
+sentinel.db
+sentinel.db-shm
+sentinel.db-wal
+
+# --- local tooling / snapshots ---
+share/backups/
+*.log
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
